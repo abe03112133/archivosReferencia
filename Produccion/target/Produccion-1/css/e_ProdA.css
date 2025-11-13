@@ -1,0 +1,306 @@
+
+#formPrincipal .formInput.input-error {
+    border: 2px solid red;
+}
+
+#formPrincipal{
+
+    position: absolute;
+    top: 11%; /* Ajusta según la altura del header */
+    left: 13%; /* Mueve a la derecha del nav */
+    width: 87%; /* Ocupa casi todo el ancho restante */
+    height: 100%; /* Resta la altura del header */
+    /* Evita que interfiera con la interacción del usuario */
+    z-index: 5; /* Asegura que esté detrás del contenido */
+
+}
+#formPrincipal .columna {
+    display: flex;
+    gap: 0%;
+    justify-content: space-between;
+    width:100%;
+}
+#formPrincipal .col {
+    flex:auto;
+    text-align: left;
+}
+#formPrincipal h6 {
+    width:95%;
+    font-size: 20px;
+    color: #0056b3;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+#formPrincipal label {
+    font-size: 18px;
+    color: #555;
+    font-weight: bold;
+    margin:3%;
+    padding:1%;
+    display: inline-block;
+    text-align: left;
+}
+#formPrincipal .formInput {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+#formPrincipal .grupo {
+    display: flex;
+    align-items: center;
+    gap: 1%;
+}
+#formPrincipal button {
+    background-color: #02496f;
+    color:white;
+    margin:1%;
+    text-align: center;
+    border-radius: 5px;
+}
+/*/////////////////////////////////////////////*/
+
+#formDatos {
+    margin-top:2%;
+    height:30%;
+    width:100%;
+}
+#formDatos .col:nth-child(1) {
+    width: 25%;
+    height:100%;
+}
+#formDatos .col:nth-child(2) {
+    width: 25%;
+    height: 100%;
+}
+#formDatos .col:nth-child(3) {
+    width: 40%;
+    height: 170%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+#formDatos label {
+    width: 15%;
+    margin: 3%;
+}
+#formDatos #prod input[type="date"] {
+    text-align: center;
+    width: 50%;
+    height: 55%;
+    margin-left: 10%;
+}
+#formDatos #prod input[type="text"] {
+    text-align: center;
+    width: 50%;
+    height: 55%;
+    margin-left: 10%;
+}
+#formDatos #prod input[type="number"] {
+    text-align: center;
+    width: 30%;
+    height: 55%;
+    margin-left: 10%;
+}
+#formDatos #prod button {
+    width: 19%;
+    font-size: 20px;
+}
+#formDatos #datos label {
+    margin: 1%;
+}
+#formDatos #datos input[type="text"] {
+    text-align: center;
+    width: 50%;
+    height: 55%;
+    margin-left:10%;
+}
+#formDatos #continuarBtn1 {
+    width: 70%;
+    font-size:20px;
+    margin: 2% 0 2% 5%;
+}
+/*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+
+#formSeleccion {
+    margin-top:2%;
+    width: 55%;
+    height:20%;
+}
+#formSeleccion label {
+    width: 35%;
+    margin: 3%;
+    font-size: 15px;
+}
+#formSeleccion input[type="text"] {
+    text-align: center;
+    width: 40%;
+    height: 55%;
+    margin-left:1%;
+}
+#formSeleccion .radio-buttons {
+    display: flex;
+    width:90%;
+    margin-left:5%;
+    gap:10%;
+    align-items:center;
+    justify-content:center;
+}
+#formSeleccion .radio-buttons input[type="radio"] {
+    display:none;
+}
+#formSeleccion .radio-buttons label {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #4a90e2;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    color: #4a90e2;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width:100%;
+}
+#formSeleccion .radio-buttons input[type="radio"]:checked + label {
+    background-color: #4a90e2;
+    color: white;
+    border-color: #3b6fa5;
+}
+#formSeleccion .radio-buttons label:hover {
+    background-color: #e2e6ea;
+}
+#formSeleccion #continuarBtn2 {
+    width: 50%;
+    font-size: 20px;
+}
+
+/*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*/
+
+#formBatidoras {
+    margin-top:2%;
+    width: 100%;
+    height:30%;
+}
+#formBatidoras .col:nth-child(1) {
+    width: 50%;
+    height:100%;
+}
+#formBatidoras .col:nth-child(2) {
+    width: 50%;
+    height: 100%;
+}
+#formBatidoras input[type="text"] {
+    text-align: center;
+    width: 40%;
+    height: 40%;
+    margin-left:3%;
+}
+#formBatidoras #horaInicio1 {
+    width: 29%;
+}
+#formBatidoras #horaFinal1 {
+    width: 29%;
+}
+#formBatidoras #prev1 {
+    height:35px;
+    width: 40%;
+}
+#formBatidoras #sig1 {
+    height:35px;
+    width: 40%;
+}
+#formBatidoras #guardarBtn1 {
+    width: 150px;
+    height:60px;
+    background-color:red;
+}
+#formBatidoras .btnT {
+    width: 10%;
+    font-size: 20px;
+}
+#formBatidoras .orden {
+    display: flex;
+    align-items: center;
+}
+#formBatidoras .orden label {
+    width: 30%;
+    margin-right: 2%;
+    text-align: right;
+}
+#formBatidoras #horaInicio2 {
+    width: 29%;
+}
+#formBatidoras #horaFinal2 {
+    width: 29%;
+}
+#formBatidoras #prev2 {
+    height:35px;
+    width: 40%;
+}
+#formBatidoras #sig2 {
+    height:35px;
+    width: 40%;
+}
+#formBatidoras #guardarBtn2 {
+    width: 150px;
+    height:60px;
+    background-color:red;
+}
+
+/* Teclado numérico dentro de la navbar */
+.numeric-keypad {
+    background-color: #B8B8B8;
+    padding: 10px;
+    border-radius: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr); /* Asegura que los botones se distribuyan bien */
+    width: 80%; /* Ajustar el ancho para que no toque los bordes */
+    height: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    gap: 2px;
+    margin: 0 0 0 5%;
+}
+.numeric-keypad button {
+    width: 100%;
+    height: 100%;
+    font-size: 29px;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: none;
+    margin: 0;
+}
+.numeric-keypad button:hover {
+    background-color: #f0f0f0;
+}
+.numeric-keypad button:active {
+    background-color: #ddd;
+    transform: scale(0.98);
+}
+.numeric-keypad .close-btn {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+
+#formAmasadora1 {
+    border: 2px solid #007bff; /* borde azul */
+    border-radius: 10px;        /* bordes redondeados */
+    padding: 15px;              /* espacio interno */
+    margin-bottom: 20px;        /* separación entre secciones */
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1); /* sombra ligera */
+    background-color: #f8f9fa;  /* fondo claro */
+}
+#formAmasadora2 {
+    border: 2px solid #007bff; /* borde azul */
+    border-radius: 10px;        /* bordes redondeados */
+    padding: 15px;              /* espacio interno */
+    margin-bottom: 20px;        /* separación entre secciones */
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1); /* sombra ligera */
+    background-color: #f8f9fa;  /* fondo claro */
+}

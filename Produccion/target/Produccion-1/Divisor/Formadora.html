@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formadora</title>
+        <link href="../css/css/bootstrap.min.css?v=1.0" rel="stylesheet">
+        <link href="../css/estilos.css?v=1.0" rel="stylesheet">
+        <link href="../css/e_div.css?v=1.0" rel="stylesheet">
+        <script src="../js/emp.js"></script>
+    </head>
+    <body>
+        <header>
+            <h2>Procesadora de Alimentos</h2>
+            <div class="login">
+                <span>Usuario</span>
+                <a href="#">Iniciar Sesión</a>
+            </div>
+        </header>
+
+        <div class="container-fluid">
+            <nav style="text-align:center;">
+                <a href="#" style="height:20%;"></a>
+                <a href="Divisora.html">Divisora</a>
+                <a href="#.html" style="background-color:transparent;">Formadora</a>
+                <a href="#" style="height:10%;"></a>
+            </nav>
+            <main>
+                <div id="formFormadoras"> 
+                    <div class="columna">
+                        <div class="col">
+                            <h6>Datos por Línea</h6> 
+                            <div id="FormadoraDatos" style="margin-left:2%;"> 
+                                <!-- Campos dinámicos se insertan aquí -->
+                            </div>
+                        </div>
+                        <div class="col" style="text-align:center; margin:5% 0 60% 0;">
+                            <div> 
+                                <label style="margin-bottom:50%;">
+                                    <img src="../img/formadora.png" alt="Horno" width="65%">
+                                    Formadora
+                                </label>
+                                <div>
+                                    <button type="button" id="GuardarFormadora">Guardar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+                </div>
+            </main>
+        </div>
+        <script src="../js/prod/jsFormadora.js"></script>
+        <script src="../js/prod/producto.js"></script>
+        <!-- Modal de Inicio de Sesión -->
+        <div id="loginModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+            <div style="background:white; padding:20px; border-radius:10px; width:300px; text-align:center;">
+                <h5>Ingrese su número de empleado</h5>
+                <input type="text" id="numeroEmpleado" class="formInput" style="width:100%; margin-bottom:10px;" placeholder="# Empleado">
+                <button id="btnLogin" class="btn btn-primary">Iniciar Sesión</button>
+                <br><br>
+                <button onclick="cerrarModal()" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </body>
+</html>

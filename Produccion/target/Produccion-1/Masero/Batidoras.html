@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Procesadora</title>
+        <link href="../css/css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/estilos.css?v=1.0" rel="stylesheet">
+        <link href="../css/e_ProdA.css?v=1.0" rel="stylesheet">
+    </head>
+    <body>
+
+        <header>
+            <h2>Procesadora de Alimentos</h2>
+            <div class="login">
+                <span>Usuario</span>
+                <a href="#">Iniciar Sesión</a>
+            </div>
+        </header>
+
+        <div class="container-fluid">
+            <main>
+                <div id="formPrincipal" style="margin-left: -6%">
+                    <div id="formDatos" class="columna">
+                        <div id="prod" class="col">
+                            <h6><img src="../img/silos.png" width="9%">&nbsp;&nbsp;Datos </h6>
+                            <div class="grupo">
+                                <label for="fecha">Fecha:</label>
+                                <input type="date" id="fecha" name="fecha" class="formInput" readonly disabled>
+                            </div>
+                            <div class="grupo">
+                                <label for="hora">Hora:</label>
+                                <input type="text" id="hora" name="hora" class="formInput" readonly disabled>
+                            </div>
+                            <div class="grupo">
+                                <label for="silo">Silo:</label>
+                                <input type="number" id="silo" name="silo" class="formInput" disabled>
+                                <button type="button" id="btnCambioSilo" onclick="cambioSilo()">⟲</button>
+                            </div>
+                            <h6></h6>
+                        </div>
+
+                        <div id="datos" class="col">
+                            <h6><img src="../img/tolva.png" width="9%">&nbsp;&nbsp;Harina y Azucar</h6>
+                            <div class="grupo">
+                                <label for="batchId">BatchId:</label>
+                                <input type="text" id="batchId" name="batchId" onclick="showKeypad(this)" class="formInput">
+                            </div>
+                            <div class="grupo">
+                                <label for="harina">Harina:</label>
+                                <input type="text" id="harina" name="harina" onclick="showKeypad(this)" class="formInput" pattern="\d+(\.\d{1,2})?" oninput="validateRange('harina', 149.0, 150.0)">
+                            </div>
+                            <div class="grupo">
+                                <label for="azucar">Azúcar:</label>
+                                <input type="text" id="azucar" name="azucar" onclick="showKeypad(this)" class="formInput" pattern="\d+(\.\d{1,2})?" oninput="validateRange('azucar', 8.0, 9.0)">
+                            </div>
+                            <div class="grupo">
+                                <button type="button" id="continuarBtn1">Continuar</button>
+                            </div>
+                            <h6></h6>
+                        </div>
+
+                        <div class="col">
+                            <div class="numeric-keypad" id="numericKeypad">
+                                <button onclick="inputNumeric('1')">1</button>
+                                <button onclick="inputNumeric('2')">2</button>
+                                <button onclick="inputNumeric('3')">3</button>
+                                <button onclick="inputNumeric('4')">4</button>
+                                <button onclick="inputNumeric('5')">5</button>
+                                <button onclick="inputNumeric('6')">6</button>
+                                <button onclick="inputNumeric('7')">7</button>
+                                <button onclick="inputNumeric('8')">8</button>
+                                <button onclick="inputNumeric('9')">9</button>
+                                <button onclick="inputNumeric('.')">.</button>
+                                <button onclick="inputNumeric('0')">0</button>
+                                <button class="close-btn" onclick="inputNumeric('C')">B</button>
+                                <!--<button class="close-btn" data-value="C" onclick="inputNumeric('C')">BORRAR</button>-->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="formSeleccion">
+                        <div style="display: inline-flex; align-items: center;">
+                            <h6 style="margin:1% 10px 1% 0;"><img src="../img/mezclador.png" width="5%">&nbsp;&nbsp;Seleccionar Amasadora 
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Batch:&nbsp;&nbsp;</h6>
+                            <span id="batchId2"></span>
+                        </div>
+
+                        <div id="seleccion" class="columna">
+                            <div class="col">
+                                <div class="radio-buttons grupo">
+                                    <div id="amasadora1-radio">
+                                        <input type="radio" id="amasadora1" name="amasadora" value="amasadora1">
+                                        <label for="amasadora1">Batidora 1</label>
+                                    </div>
+                                    <div id="amasadora2-radio">
+                                        <input type="radio" id="amasadora2" name="amasadora" value="amasadora2">
+                                        <label for="amasadora2">Batidora 2</label>
+                                    </div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <button type="button" id="continuarBtn2">Confirmar</button>
+                                </div>
+                                <h6></h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="formBatidoras">
+                        <div id="amasadora" class="columna">
+                            <div class="col">
+                                <form id="formAmasadora1">
+                                    <div style="display: inline-flex; align-items: center;">
+                                        <h6 style="margin:1% 10px 1% 0;"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            Batidora 1 <br> Batch:&nbsp;&nbsp;</h6>
+                                        <span id="batchIdBat1"></span>
+                                    </div>
+                                    <div class="group" style="text-align:center;">
+                                        <div class="orden" id="step1_1">
+                                            <label for="horaInicio1">Hora Inicio:</label>
+                                            <input type="text" id="horaInicio1" class="formInput" disabled>
+                                            <button type="button" class="btnT" onclick="inicio(1)">⟲</button>
+                                        </div>
+                                        <div class="orden" id="step1_2" hidden>
+                                            <label for="tempHarina1">Temp. Harina:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="tempHarina1" required>
+                                        </div>
+                                        <div class="orden" id="step1_3" hidden>
+                                            <label for="tempAgua1">Temp. Agua:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="tempAgua1" required>
+                                        </div>
+                                        <div class="orden" id="step1_4" hidden>
+                                            <label for="cantidadAgua1">Cantidad Agua:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="cantidadAgua1" required>
+                                        </div>
+                                        <div class="orden" id="step1_5" hidden>
+                                            <label for="horaFinal1">Hora Final:</label>
+                                            <input type="text" class="formInput" id="horaFinal1" disabled>
+                                            <button type="button" class="btnT" onclick="final(1)">⟲</button>
+                                        </div>
+                                        <div class="orden" id="step1_6" hidden>
+                                            <label for="tempMasa1">Temp. Masa:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="tempMasa1" required>
+                                        </div>
+                                        <div id="step1_7" hidden>
+                                            <button type="button" id="guardarBtn1">Guardar Datos</button>
+                                        </div>
+                                        <button type="button" id="prev1" onclick="pasoAnterior(1)" disabled>Regresar</button>
+                                        <button type="button" id="sig1" onclick="siguientePaso(1)">Siguiente</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col">
+                                <form id="formAmasadora2">
+                                    <div style="display: inline-flex; align-items: center;">
+                                        <h6 style="margin:1% 10px 1% 0;"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            Batidora 2 <br> Batch:&nbsp;&nbsp;</h6>
+                                        <span id="batchIdBat2"></span>
+                                    </div>
+                                    <div class="group" style="text-align:center;">
+                                        <div class="orden" id="step2_1">
+                                            <label for="horaInicio2">Hora Inicio:</label>
+                                            <input type="text" id="horaInicio2" class="formInput" disabled>
+                                            <button type="button" class="btnT" onclick="inicio(2)">⟲</button>
+                                        </div>
+                                        <div class="orden" id="step2_2" hidden>
+                                            <label for="tempHarina2">Temp. Harina:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="tempHarina2" required>
+                                        </div>
+                                        <div class="orden" id="step2_3" hidden>
+                                            <label for="tempAgua2">Temp. Agua:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="tempAgua2" required>
+                                        </div>
+                                        <div class="orden" id="step2_4" hidden>
+                                            <label for="cantidadAgua2">Cantidad Agua:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="cantidadAgua2" required>
+                                        </div>
+                                        <div class="orden" id="step2_5" hidden>
+                                            <label for="horaFinal2">Hora Final:</label>
+                                            <input type="text" class="formInput" id="horaFinal2" disabled>
+                                            <button type="button" class="btnT" onclick="final(2)">⟲</button>
+                                        </div>
+                                        <div class="orden" id="step2_6" hidden>
+                                            <label for="tempMasa2">Temp. Masa:</label>
+                                            <input type="text" onclick="showKeypad(this)" class="formInput" id="tempMasa2" required>
+                                        </div>
+                                        <div id="step2_7" hidden>
+                                            <button type="button" id="guardarBtn2">Guardar Datos</button>
+                                        </div>
+                                        <button type="button" id="prev2" onclick="pasoAnterior(2)" disabled>Regresar</button>
+                                        <button type="button" id="sig2" onclick="siguientePaso(2)">Siguiente</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <h6></h6>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Modal de Inicio de Sesión -->
+        <div id="loginModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+            <div style="background:white; padding:20px; border-radius:10px; width:300px; text-align:center;">
+                <h5>Ingrese su número de empleado</h5>
+                <input type="text" id="numeroEmpleado" class="formInput" style="width:100%; margin-bottom:10px;" placeholder="# Empleado">
+                <button id="btnLogin" class="btn btn-primary">Iniciar Sesión</button>
+                <br><br>
+                <button onclick="cerrarModal()" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+
+        <script src="../js/j_batidoras.js?v=1.0"></script>
+        <script src="../js/emp.js"></script>
+    </body>
+</html>

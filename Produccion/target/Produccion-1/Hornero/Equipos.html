@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Procesadora</title>
+        <link href="../css/css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/estilos.css" rel="stylesheet">
+        <link href="../css/e_equipos.css" rel="stylesheet">
+        <script src="../js/emp.js"></script>
+
+    </head>
+    <body>
+        <header>
+            <h1>Procesadora de Alimentos</h1>
+            <div class="login">
+                <span>Usuario</span>
+                <a href="#">Iniciar Sesión</a>
+            </div>
+        </header>
+
+        <div class="container-fluid">
+            <nav style="text-align:center;">
+                <a href="#" style="height:20%;"></a>
+                <!--<a href="../Index.html">Inicio</a-->
+                <a href="#" style="background-color:transparent;">Equipos</a>
+                <a href="Horno.html">Horno</a>
+                <a href="Enfriador.html">Enfriador</a>
+                <a href="Congelador.html">Congelador</a>
+                <a href="#" style="height:10%;"></a>
+            </nav>
+
+            <main>
+                <!-- Formulario para registrar los datos de todos los Equipos -->
+                <div id="formEquipos">
+                    <div class="columna">
+                        <!-- Primera columna: Congelador y Enfriador -->
+                        <div class="col equiposB" >
+                            <h6><img src="../img/congeTemp.png" width="13%">&nbsp;&nbsp;Congelador</h6>
+                            <div class="grupoAl">
+                                <label for="tempCongelador">Temperatura Actual:</label>
+                                <input type="text" id="tempCongelador" class="formInput" placeholder="°C">
+                            </div>
+                            <div style="margin-top:15%;"class="grupoAl">
+                                <label for="tiempoCongelador">Tiempo:</label>
+                                <div class="d-flex">
+                                    <input type="text" id="tiempoMinCongelador" class="formInput" placeholder="min" style="width:40%;">
+                                    <input type="text" id="tiempoSegCongelador" class="formInput" placeholder="seg" style="width:40%;">
+                                </div>
+                            </div>
+                            <h6 style="margin-top:40%;"><img src="../img/enfriador.png" width="13%">&nbsp;&nbsp;Enfriador</h6>
+                            <div class="grupoAl" style="margin-bottom:10%">
+                                <label>Tiempo:</label>
+                                <div class="d-flex">
+                                    <input type="text" id="tiempoMinEnfriador" class="formInput" placeholder="min" style="width:40%;">
+                                    <input type="text" id="tiempoSegEnfriador" class="formInput" placeholder="seg" style="width:40%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Segunda columna: Horno -->
+                        <div class="col equiposB" style="margin-left:1%; margin-right:1%;">
+                            <h6><img src="../img/horneado.png" width="4%">&nbsp;&nbsp;Horno</h6>
+                            <div class="columna2">
+                                <div class="col2">
+                                    <label for="tempHorno4">Temperatura 4:</label>
+                                    <input type="text" id="tempHorno4" class="formInput" placeholder="°C">
+                                    <label for="salidaHorno4">% Salida:</label>
+                                    <input type="text" id="salidaHorno4" class="formInput" placeholder="%">
+                                    <label style=" font-size: 18px; margin-top:100%;">Tiempo:</label>
+                                    <div class="d-flex" style="margin-left:5%;">
+                                        <input type="text" id="tiempoMinHorno" class="formInput" style="width:45%;" placeholder="min">
+                                        <input type="text" id="tiempoSegHorno" class="formInput" style="width:45%;" placeholder="seg">
+                                    </div>
+                                </div>
+                                <div class="col2" >
+                                    <label for="tempHorno3">Temperatura 3:</label>
+                                    <input type="text" id="tempHorno3" class="formInput" placeholder="°C">
+                                    <label for="salidaHorno3">% Salida:</label>
+                                    <input type="text" id="salidaHorno3" class="formInput" placeholder="%">
+                                    <label for="valvula5">% Válvula 5:</label>
+                                    <input type="text" id="valvula5" class="formInput" placeholder="%">
+                                </div>
+                                <div class="col2">
+                                    <label for="tempHorno2">Temperatura 2:</label>
+                                    <input type="text" id="tempHorno2" class="formInput" placeholder="°C">
+                                    <label for="salidaHorno2">% Salida:</label>
+                                    <input type="text" id="salidaHorno2" class="formInput" placeholder="%">
+                                    <label for="valvula4">% Válvula 4:</label>
+                                    <input type="text" id="valvula4" class="formInput" placeholder="%">
+                                </div>
+                                <div class="col2">
+                                    <label for="tempHorno1">Temperatura 1:</label>
+                                    <input type="text" id="tempHorno1" class="formInput" placeholder="°C">
+                                    <label for="salidaHorno1">% Salida:</label>
+                                    <input type="text" id="salidaHorno1" class="formInput" placeholder="%">
+                                    <label for="valvula3">% Válvula 3:</label>
+                                    <input type="text" id="valvula3" class="formInput" placeholder="%">
+                                    <label for="valvula2">% Válvula 2:</label>
+                                    <input type="text" id="valvula2" class="formInput" placeholder="%">
+                                    <label for="valvula1">% Válvula 1:</label>
+                                    <input type="text" id="valvula1" class="formInput" placeholder="%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tercera columna: Proofer -->
+                        <div class="col equiposB">
+                            <h6><img src="../img/humedad.png" width="13%">&nbsp;&nbsp; Proofer</h6>
+                            <div class="grupoAl">
+                                <label for="tempProofer">Temperatura Actual:</label>
+                                <input type="text" id="tempProofer" class="formInput" placeholder="°C">
+                            </div>
+                            <div class="grupoAl">
+                                <label for="humedadProofer">% Humedad:</label>
+                                <input type="text" id="humedadProofer" class="formInput" placeholder="%">
+                            </div>
+                            <label style="font-size: 20px; margin-top:3%;">Tiempo:</label>
+                            <div class="d-flex">
+                                <input type="text" id="tiempoMinProofer" class="formInput" placeholder="min" style="width:40%;">
+                                <input type="text" id="tiempoSegProofer" class="formInput" placeholder="seg" style="width:40%;">
+                            </div>
+                            <h6 style="margin-top:20%;"><img src="../img/cortadora.png" width="11%">&nbsp;&nbsp;Cortadora</h6>
+                            <div class="grupoAl">
+                                <label for="cortadora">Cortadora</label>
+                                <input type="text" id="cortadora" class="formInput" placeholder="bar">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btnF">
+                        <button class="btnH-dm" id="submitHorno">Guardar Datos</button>
+                    </div>
+                </div>		
+            </main>
+        </div>
+        <script src="../js/prod/jsEquipos.js"></script>
+
+        <!-- Modal de Inicio de Sesión -->
+        <div id="loginModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+            <div style="background:white; padding:20px; border-radius:10px; width:300px; text-align:center;">
+                <h5>Ingrese su número de empleado</h5>
+                <input type="text" id="numeroEmpleado" class="formInput" style="width:100%; margin-bottom:10px;" placeholder="# Empleado">
+                <button id="btnLogin" class="btn btn-primary">Iniciar Sesión</button>
+                <br><br>
+                <button onclick="cerrarModal()" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </body>
+</html>

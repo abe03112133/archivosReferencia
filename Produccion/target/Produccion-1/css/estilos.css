@@ -1,0 +1,139 @@
+:root {
+	--primary-blue: #3498db;
+	--dark-blue: #2c3e50;
+	--light-gray: #ecf0f1;
+	--dark-gray: #7f8c8d;
+	--white: #ffffff;
+}
+
+.horno {
+    background-color: #C3B091;  	
+}
+.congelador {
+    background-color: #B0C4DE;  
+    }
+.enfriador {
+    background-color: #C0C0C0;  	
+    }
+.equiposB{
+	border: 1px solid #ddd;
+	background-color: #b0b8bd;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+main * {
+	margin: 0;
+	padding: 0;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+	display: flex;
+	flex-direction: column; /* Cambiado a columna */
+	min-height: 100vh;
+	background-color: var(--light-gray);
+	color: var(--dark-blue);
+	gap:0;
+	overflow: auto;
+}
+
+header {
+	background-color: var(--primary-blue);
+	color: var(--white);
+	padding: 1rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height:10%;
+    position: relative; /* Asegura que el header esté por encima */
+	z-index: 15;
+
+}
+
+header .login {
+	display: flex;
+	align-items: center;
+}
+
+header .login a {
+	color: var(--white);
+	text-decoration: none;
+	margin-left: 1rem;
+	padding: 0.5rem 1rem;
+	background-color: var(--dark-blue);
+	border-radius: 5px;
+	transition: background-color 0.3s;
+}
+
+header .login a:hover {
+	background-color: var(--dark-gray);
+}
+
+.container-fluid {
+	display: flex;
+	width: 100%;
+	gap: 0;
+	flex: 1;
+	padding:0;
+}
+nav {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11%; /* Minimizado */
+    height: 100%;
+    background-color: var(--primary-blue);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+	z-index: 10;
+    min-width: unset; 
+    max-width: unset;
+}
+
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    background-color: #02496f;
+    font-size: 18px;
+    white-space: nowrap; /* Evita que el texto se divida */
+    overflow: hidden;
+	width:100%;
+	height:7%;
+	text-align:center;
+	padding: 10%;
+}
+
+
+@media (max-width: 768px) {
+	nav {
+		flex-basis: 25%;
+	}
+}
+
+@media (max-width: 576px) {
+	header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	nav {
+		flex-basis: 30%;
+		min-width: 100px;
+	}
+}
+
+.container-contenido {
+    margin-left: 12%;
+    padding-right: 2%;
+	z-index: 1;
+}

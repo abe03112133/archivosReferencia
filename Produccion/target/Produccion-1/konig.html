@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Respaldo de Konig</title>
+</head>
+<body>
+  <h3>Respaldo de Datos</h3>
+  <button id="btnRespaldo">Respaldar Datos de Konig</button>
+
+  <script>
+    function respaldarIndexedDB() {
+      const request = indexedDB.open("konigDB", 1);
+
+      request.onerror = () => {
+        alert("No se pudo abrir la base de datos.");
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+
+        // Crear transacción que abarque ambos stores
+        const transaction = db.transaction(["divisora", "formadora"], "readonly");
+
+        const divisoraStore = transaction.objectStore("divisora");
+        const formadoraStore = transaction.objectStore("formadora");
+
+        const datos = { divisora: [], formadora: [] };
+
+        // Función para obtener los datos de un store
+        function obtenerDatos(store, storeName, dataArray) {
+          store.openCursor().onsuccess = function(event) {
+            const cursor = event.target.result;
+            if (cursor) {
+              dataArray.push(cursor.value);
+              cursor.continue();
+            } else {
+              if (dataArray.length === 0) {
+                alert(`No hay datos en el store de ${storeName} para respaldar.`);
+              }
+            }
+          };
+        }
+
+        // Obtener los datos de divisora
+        obtenerDatos(divisoraStore, "divisora", datos.divisora);
+
+        // Obtener los datos de formadora
+        obtenerDatos(formadoraStore, "formadora", datos.formadora);
+
+        // Respaldo completo cuando ambos stores hayan terminado
+			transaction.oncomplete = function() {
+			  if (datos.divisora.length === 0 && datos.formadora.length === 0) {
+				alert("No hay datos para respaldar.");
+				return;
+			  }
+
+			  // Obtener fecha y hora actual formateada
+			  const now = new Date();
+			  const fecha = now.toISOString().slice(0, 10); // YYYY-MM-DD
+			  const nombreArchivo = `DatosKonig_${fecha}.json`;
+
+			  const blob = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
+			  const url = URL.createObjectURL(blob);
+			  const a = document.createElement("a");
+			  a.href = url;
+			  a.download = nombreArchivo;
+			  a.click();
+			  URL.revokeObjectURL(url);
+			};
+
+      };
+    }
+
+    // Asignar el evento una vez que todo se haya cargado
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btnRespaldo").addEventListener("click", respaldarIndexedDB);
+    });
+  </script>
+</body>
+</html>

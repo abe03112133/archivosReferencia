@@ -1,0 +1,9 @@
+#formAlmacen {	
+    position: absolute;
+    top: 18%; /* Ajusta según la altura del header */
+    left: 1%; /* Mueve a la derecha del nav */
+    width: 95%; /* Ocupa casi todo el ancho restante */
+    height: 80%; /* Resta la altura del header */
+     /* Evita que interfiera con la interacción del usuario */
+    z-index: 5; /* Asegura que esté detrás del contenido */
+}

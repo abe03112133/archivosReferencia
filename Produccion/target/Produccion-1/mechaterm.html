@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Respaldo Mechaterm</title>
+</head>
+<body>
+  <h3>Respaldo de Datos</h3>
+  <button id="btnRespaldo">Respaldar Datos Mecatherm</button>
+
+  <script>
+    function respaldarIndexedDB() {
+      const request = indexedDB.open("mechatermDB", 1);
+
+      request.onerror = () => {
+        alert("No se pudo abrir la base de datos.");
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+
+        // Crear transacción que abarque ambos stores
+        const transaction = db.transaction(["congelador", "horno", "enfriador", "equipos"], "readonly");
+
+        const congeladorStore = transaction.objectStore("congelador");
+        const hornoStore = transaction.objectStore("horno");
+        const enfriadorStore = transaction.objectStore("enfriador");
+        const equiposStore = transaction.objectStore("equipos");
+
+        const datos = { congelador: [], horno: [], enfriador: [], equipos: [] };
+
+        // Función para obtener los datos de un store
+        function obtenerDatos(store, storeName, dataArray) {
+          store.openCursor().onsuccess = function(event) {
+            const cursor = event.target.result;
+            if (cursor) {
+              dataArray.push(cursor.value);
+              cursor.continue();
+            } else {
+              if (dataArray.length === 0) {
+                alert(`No hay datos de ${storeName} para respaldar.`);
+              }
+            }
+          };
+        }
+
+        // Obtener los datos de divisora
+        obtenerDatos(congeladorStore, "congelador", datos.congelador);
+        obtenerDatos(hornoStore, "horno", datos.horno);
+        obtenerDatos(enfriadorStore, "enfriador", datos.enfriador);
+        obtenerDatos(equiposStore, "equipos", datos.equipos);
+
+        // Respaldo completo cuando ambos stores hayan terminado
+			transaction.oncomplete = function() {
+			  
+
+			  // Obtener fecha y hora actual formateada
+			  const now = new Date();
+			  const fecha = now.toISOString().slice(0, 10); // YYYY-MM-DD
+			  const nombreArchivo = `DatosMecatherm_${fecha}.json`;
+
+			  const blob = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
+			  const url = URL.createObjectURL(blob);
+			  const a = document.createElement("a");
+			  a.href = url;
+			  a.download = nombreArchivo;
+			  a.click();
+			  URL.revokeObjectURL(url);
+			};
+
+      };
+    }
+
+    // Asignar el evento una vez que todo se haya cargado
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btnRespaldo").addEventListener("click", respaldarIndexedDB);
+    });
+  </script>
+</body>
+</html>

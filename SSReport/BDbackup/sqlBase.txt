@@ -1,0 +1,19 @@
+INSERT INTO `equipo` (`NOMBREEQUIPO`) 
+VALUES ('Formadora'), ('Divisora'), ('Horno'), ('Enfriador'), ('Congelador'), ('Calidad')
+ON DUPLICATE KEY UPDATE NOMBREEQUIPO = VALUES(NOMBREEQUIPO);
+
+INSERT INTO `linea` (`NOLINEA`) 
+VALUES ('1'), ('2'), ('3'), ('4'), ('5'), ('6'), ('7'), ('8'), ('9')
+ON DUPLICATE KEY UPDATE NOLINEA = VALUES(NOLINEA);
+
+
+INSERT INTO `permiso` (`IDPERMISOS`, `DESCRIPCION`, `NOMBRE`) 
+VALUES (NULL, 'Visualizacion de Dashboard', 'Operador'), (NULL, 'Escritura y Lectura para ingreso de tarimas en almacen', 'Acomodador'), (NULL, 'Escritura y Lectura para baja de tarimas en almacen', 'Surtidor'), (NULL, 'Permisos de Acomodador y de Surtidor', 'Supervisor de Mercancias'), (NULL, 'Escritura y Lectura de produccion', 'Konig'), (NULL, 'Escritura y Lectura de produccion', 'Mecatherm'), (NULL, 'Escritura y Lectura de merma y revisiones', 'Calidad'), (NULL, 'Todos los permisos de produccion', 'Supervisor'), (NULL, 'Todos los permisos de produccion y permisos de aplicacion', 'Administrador')
+
+
+INSERT INTO `producto` (`CODIGO`, `NOMBRE`, `CODNOMBRE`) 
+VALUES ('223125', 'Telera', 'TEL'), ('232044', 'Pan Integral', 'PIG'), ('242052', 'Pan Blanco Grande', 'PBG'), ('242125', 'Pan Blanco Chico', 'PBCH'), ('324562', 'Virginia', 'VIR')
+
+INSERT INTO `puestoempleado` (`IDPUESTO`, `CODIGO`, `PUESTO`) 
+VALUES (NULL, '1303', 'PESADOR'), (NULL, '1304', 'SUPERVISOR DE REC DE MATERIALES'), (NULL, '1291', 'SURTIDOR'), (NULL, '1255', 'DIRECTOR DE PLANTA'), (NULL, '1294', 'ANALISTA DE MANUFACTURA'), (NULL, '1305', 'SUPERVISOR DE CALIDAD'), (NULL, '1341', 'INSPECTOR DE CALIDAD'), (NULL, '1343', 'AUXILIAR DE CALIDAD'), (NULL, '1280', 'MANTENIMIENTO'), (NULL, '1313', 'SUPERVISOR DE PRODUCCION'), (NULL, '1312', 'SUPERINTENDENTE'), (NULL, '1299', 'HORNERO'), (NULL, '1300', 'ACOMODADOR'), (NULL, '1306', 'DESCANSERO'), (NULL, '1293', 'MASERO'), (NULL, '1296', 'DIVISOR - FORMADOR'), (NULL, '1297', 'AUXILIAR EMPAQUE')
+

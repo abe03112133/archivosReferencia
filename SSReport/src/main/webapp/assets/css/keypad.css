@@ -1,0 +1,84 @@
+
+
+/* Teclado numérico dentro de la navbar */
+.numeric-keypad {
+    background-color: #B8B8B8;
+    padding: 10px;
+    border-radius: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr); /* Asegura que los botones se distribuyan bien */
+    width: 80%; /* Ajustar el ancho para que no toque los bordes */
+    height: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    gap: 2px;
+}
+.numeric-keypad button {
+    width: 100%;
+    height: 100%;
+    font-size: 29px;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: none;
+    margin: 0;
+}
+.numeric-keypad button:hover {
+    background-color: #f0f0f0;
+}
+.numeric-keypad button:active {
+    background-color: #ddd;
+    transform: scale(0.98);
+}
+.numeric-keypad .close-btn {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.radio-buttons {
+    display: flex;
+    width:90%;
+    margin-left:5%;
+    gap:10%;
+    align-items:center;
+    justify-content:center;
+}
+.radio-buttons input[type="radio"] {
+    display:none;
+}
+.radio-buttons label {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #4a90e2;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    color: #4a90e2;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width:100%;
+}
+.radio-buttons input[type="radio"]:checked + label {
+    background-color: #4a90e2;
+    color: white;
+    border-color: #3b6fa5;
+}
+.radio-buttons label:hover {
+    background-color: #e2e6ea;
+}
+
+
+/* Clase para resaltar el error en el campo de entrada */
+.input-error {
+    border: 2px solid red !important;
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+}
+
+@media screen and (max-width: 768px) {
+    .numeric-keypad {
+        display: none !important;
+    }
+}

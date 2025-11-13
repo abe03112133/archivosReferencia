@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Procesadora</title>
+        <link href="css/css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/estilos.css" rel="stylesheet">
+        <link href="css/e_equipos.css" rel="stylesheet">
+
+    </head>
+    <body>
+
+        <header>
+            <h2><a href="index.html" style="text-decoration: none; color: inherit;">Procesadora de Alimentos</a></h2>
+            <div class="login">
+                <!--<span>Usuario</span>
+                <a href="#">Iniciar Sesión</a>-->
+            </div>
+        </header>
+
+        <div class="container-fluid" >
+            <nav style="text-align:center;">
+                <a href="#" style="height:20%;"></a>
+                <a href="#" style="background-color:transparent;">Inicio</a>
+                <a href="Datos/datosHorno.html">Datos</a>
+                <a href="Datos/pruebas.html">Pruebas</a>
+                <a href="#" style="height:10%;"></a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#backupModal">Respaldar BD</a>
+            </nav>
+
+            <div class="container mt-4" style="margin-left: 12%;  " >
+                <h2 style="text-align: center; color: red; ">Ultimos registros de cada Equipo</h2>
+                <!-- Fila 1: Divisora y Formadora -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h4 style="text-align: center; color: blue; ">Divisora</h4>
+                        <div id="tablaDivisoraContainer" ></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 style="text-align: center; color: blue; ">Formadora</h4>
+                        <div id="tablaFormadoraContainer" ></div>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Horno, Enfriador, Congelador -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4 style="text-align: center; color: blue; ">Horno</h4>
+                        <div id="tablaHornoContainer" ></div>
+                    </div>
+                    <div class="col-md-4">
+                        <h4 style="text-align: center; color: blue; ">Enfriador</h4>
+                        <div id="tablaEnfriadorContainer" ></div>
+                    </div>
+                    <div class="col-md-4">
+                        <h4 style="text-align: center; color: blue; ">Congelador</h4>
+                        <div id="tablaCongeladorContainer" ></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <script>
+            
+        </script>
+
+        <!-- Modal -->
+        <div class="modal fade" id="backupModal" tabindex="-1" aria-labelledby="backupModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="backupModalLabel">Respaldar Base de Datos</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label for="codigoBackup" class="form-label">Ingrese nombre de BD:</label>
+                        <input type="password" id="codigoBackup" class="form-control">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" onclick="descargarBackup()">Continuar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="js/prod/jsIndex.js"></script>
+        <script src="js/js/popper.min.js"></script>
+        <script src="js/js/bootstrap.min.js"></script>
+
+    </body>
+</html>
